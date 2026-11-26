@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Q8 - Blog Admin</title>
+  <style>
+    body { font-family: Arial; margin: 30px; width: 70%; }
+    .post { border: 1px solid #ccc; padding: 10px; margin: 8px 0; border-radius: 6px; cursor: pointer; }
+    .post.selected { outline: 2px solid #3498db; }
+    .post.featured { background: #fff8dc; }
+    .tag { background: #3498db; color: #fff; padding: 2px 8px; border-radius: 10px; font-size: 12px; margin: 0 4px; }
+    .kw { background: #ffd1dc; }
+    button { margin: 3px; padding: 6px 12px; }
+  </style>
+</head>
+<body>
+  <header><h1>Blog Admin Panel</h1></header>
+  <main>
+    <section id="controls">
+      <button id="addBtn">Add New Post</button>
+      <button id="prependBtn">Prepend Featured Post</button>
+      <button id="removeBtn">Remove Last Post</button><br>
+      <input type="text" id="tagInput" placeholder="Tag (select a post first)">
+      <button id="tagBefore">Tag Before Title</button>
+      <button id="tagAfter">Tag After Title</button><br>
+      <input type="text" id="keyword" placeholder="Keyword to highlight">
+      <button id="hlBtn">Highlight</button>
+    </section>
+    <section id="posts">
+      <article class="post"><h3>Learning jQuery</h3><p>jQuery makes DOM manipulation easy.</p></article>
+      <article class="post"><h3>CSS Grid Tips</h3><p>Grid layouts simplify design.</p></article>
+      <article class="post"><h3>JavaScript Closures</h3><p>Closures capture variables.</p></article>
+      <article class="post"><h3>HTML5 Semantics</h3><p>Use semantic tags for accessibility.</p></article>
+      <article class="post"><h3>Debugging jQuery</h3><p>Use the console effectively.</p></article>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="q8.js"></script>
+</body>
+</html>

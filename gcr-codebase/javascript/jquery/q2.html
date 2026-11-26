@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Q2 - Product Highlight</title>
+  <style>
+    body { font-family: Arial; margin: 30px; }
+    .products { display: flex; gap: 15px; flex-wrap: wrap; }
+    .product { border: 1px solid #ccc; padding: 15px; width: 170px; border-radius: 8px; cursor: pointer; }
+    .product.highlight { background: #fff3b0; }
+    .product[data-discount] { border: 2px dashed green; }   /* attribute selector in CSS */
+    .details { display: none; font-size: 13px; color: #555; }
+    .fav { font-size: 22px; color: #999; cursor: pointer; }
+    .fav.selected { color: red; }
+  </style>
+</head>
+<body>
+  <header><h1>Our Products</h1></header>
+  <main>
+    <section class="products">
+      <article class="product" data-stock="5" data-discount="20">
+        <h3>Laptop</h3><span class="fav">&#9829;</span>
+        <p class="details">16GB RAM, 512GB SSD. 20% off!</p>
+      </article>
+      <article class="product" data-stock="0">
+        <h3>Headphones</h3><span class="fav">&#9829;</span>
+        <p class="details">Noise cancelling, 30hr battery.</p>
+      </article>
+      <article class="product" data-stock="12" data-discount="10">
+        <h3>Smartwatch</h3><span class="fav">&#9829;</span>
+        <p class="details">Heart-rate tracking. 10% off!</p>
+      </article>
+      <article class="product" data-stock="0" data-discount="30">
+        <h3>Camera</h3><span class="fav">&#9829;</span>
+        <p class="details">24MP mirrorless. 30% off!</p>
+      </article>
+      <article class="product" data-stock="8">
+        <h3>Keyboard</h3><span class="fav">&#9829;</span>
+        <p class="details">Mechanical, RGB backlit.</p>
+      </article>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="q2.js"></script>
+</body>
+</html>

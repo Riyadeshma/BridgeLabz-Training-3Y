@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Q5 - Team Directory</title>
+  <style>
+    body { font-family: Arial; margin: 30px; }
+    .department { border: 1px solid #ccc; padding: 12px; margin-bottom: 15px; border-radius: 8px; }
+    .dept-title { cursor: pointer; display: inline-block; margin: 0 10px 0 0; }
+    .team { list-style: none; padding-left: 10px; }
+    .employee { padding: 6px; margin: 4px 0; border-radius: 4px; }
+    .name { cursor: pointer; font-weight: bold; }
+    .contact { display: none; margin-left: 10px; color: #555; font-size: 13px; }
+    .manager .name { color: #c0392b; }
+    .hl { background: #ffeaa7; }
+    .sibling-hl { background: #b2f0c4; }
+  </style>
+</head>
+<body>
+  <header><h1>Team Directory</h1>
+    <button id="randomBtn">Select Random Employee</button>
+  </header>
+  <main>
+    <section class="department">
+      <h3 class="dept-title">Engineering</h3>
+      <button class="toggle-team">Collapse/Expand</button>
+      <ul class="team">
+        <li class="employee manager" data-id="1"><span class="name">Alice (Manager)</span><span class="contact">alice@corp.com</span></li>
+        <li class="employee" data-manager="1"><span class="name">Bob</span><span class="contact">bob@corp.com</span></li>
+        <li class="employee" data-manager="1"><span class="name">Carol</span><span class="contact">carol@corp.com</span></li>
+        <li class="employee" data-manager="1"><span class="name">Dave</span><span class="contact">dave@corp.com</span></li>
+        <li class="employee" data-manager="1"><span class="name">Eve</span><span class="contact">eve@corp.com</span></li>
+      </ul>
+    </section>
+    <section class="department">
+      <h3 class="dept-title">Marketing</h3>
+      <button class="toggle-team">Collapse/Expand</button>
+      <ul class="team">
+        <li class="employee manager" data-id="2"><span class="name">Frank (Manager)</span><span class="contact">frank@corp.com</span></li>
+        <li class="employee" data-manager="2"><span class="name">Grace</span><span class="contact">grace@corp.com</span></li>
+        <li class="employee" data-manager="2"><span class="name">Heidi</span><span class="contact">heidi@corp.com</span></li>
+        <li class="employee" data-manager="2"><span class="name">Ivan</span><span class="contact">ivan@corp.com</span></li>
+        <li class="employee" data-manager="2"><span class="name">Judy</span><span class="contact">judy@corp.com</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="q5.js"></script>
+</body>
+</html>

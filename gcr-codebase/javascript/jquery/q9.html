@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Q9 - Multiple jQuery Versions</title>
+  <style>
+    body { font-family: Arial; margin: 30px; }
+    .widget { border: 2px solid #ccc; padding: 15px; margin: 15px 0; border-radius: 8px; }
+    .widget.active { border-color: #e67e22; background: #fff4e6; }
+    #carousel .slide { display: none; padding: 20px; background: #dff0ff; text-align: center; }
+    #modal { display: none; position: fixed; top: 30%; left: 35%; width: 30%; background: #fff;
+             border: 2px solid #333; padding: 20px; z-index: 10; text-align: center; }
+    #tooltip { position: absolute; background: #333; color: #fff; padding: 4px 8px;
+               border-radius: 4px; font-size: 12px; display: none; }
+    .tip { color: #2980b9; text-decoration: underline; cursor: help; margin-right: 15px; }
+  </style>
+</head>
+<body>
+  <header><h1>Dashboard</h1></header>
+  <main>
+    <section class="widget" id="carouselWidget">
+      <h2>Carousel (jQuery 1.12.4)</h2>
+      <div id="carousel">
+        <div class="slide">Slide 1</div><div class="slide">Slide 2</div>
+        <div class="slide">Slide 3</div><div class="slide">Slide 4</div>
+        <div class="slide">Slide 5</div>
+      </div>
+    </section>
+
+    <section class="widget" id="notifyWidget">
+      <h2>Notifications (jQuery 3.6.0)</h2>
+      <button id="openModal">Show Notification</button>
+    </section>
+
+    <section class="widget" id="tipWidget">
+      <h2>Tooltips (jQuery 3.6.0)</h2>
+      <span class="tip" data-tip="Tooltip 1">Hover 1</span>
+      <span class="tip" data-tip="Tooltip 2">Hover 2</span>
+      <span class="tip" data-tip="Tooltip 3">Hover 3</span>
+      <span class="tip" data-tip="Tooltip 4">Hover 4</span>
+      <span class="tip" data-tip="Tooltip 5">Hover 5</span>
+    </section>
+  </main>
+
+  <div id="modal"><p>You have a new notification!</p><button id="closeModal">Close</button></div>
+  <div id="tooltip"></div>
+
+  <!-- 5. Load BOTH versions and isolate each with jQuery.noConflict(true) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+  <script>var $v1 = jQuery.noConflict(true);</script>  <!-- v1 saved; global $/jQuery released -->
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script>var $v2 = jQuery.noConflict(true);</script>  <!-- v2 saved; both now coexist -->
+
+  <script src="q9.js"></script>
+</body>
+</html>

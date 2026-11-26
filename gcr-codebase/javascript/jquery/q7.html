@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Q7 - Search Courses</title>
+  <style>
+    body { font-family: Arial; margin: 30px; width: 60%; }
+    #courseList { list-style: none; padding: 0; }
+    .course { padding: 10px; border-bottom: 1px solid #ddd; }
+    input { padding: 8px; width: 60%; }
+  </style>
+</head>
+<body>
+  <header><h1>Course Catalog</h1></header>
+  <main>
+    <section>
+      <label for="search">Search:</label>
+      <input type="text" id="search" placeholder="Type a course name...">
+      <button id="clearBtn">Clear</button>
+      <p id="count"></p>
+    </section>
+    <ul id="courseList">
+      <li class="course">JavaScript Fundamentals</li>
+      <li class="course">Advanced JavaScript</li>
+      <li class="course">Python for Beginners</li>
+      <li class="course">Web Design with HTML and CSS</li>
+      <li class="course">Data Science with Python</li>
+      <li class="course">jQuery in Practice</li>
+    </ul>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="q7.js"></script>
+</body>
+</html>
