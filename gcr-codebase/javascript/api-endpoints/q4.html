@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <style>
+    body { font-family: Arial; max-width: 700px; margin: 30px auto; }
+    .cards { display: flex; gap: 15px; }
+    .card { flex: 1; padding: 20px; border-radius: 8px; background: #f4f6f8; text-align: center; }
+    .card h3 { margin: 0 0 10px; font-size: 15px; color: #555; }
+    .card .num { font-size: 32px; font-weight: bold; }
+    .skeleton .num { height: 36px; border-radius: 6px;
+      background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+      background-size: 200% 100%; animation: shimmer 1.2s infinite; }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    #warning { display: none; margin-top: 20px; padding: 10px; background: #fff3cd; color: #856404; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h2>Dashboard</h2>
+  <div class="cards">
+    <div class="card skeleton" id="usersCard"><h3>Total Users</h3><div class="num"></div></div>
+    <div class="card skeleton" id="ordersCard"><h3>Total Orders</h3><div class="num"></div></div>
+    <div class="card skeleton" id="productsCard"><h3>Total Products</h3><div class="num"></div></div>
+  </div>
+  <div id="warning">Some data could not be loaded.</div>
+
+  <script>
+    const BASE = "http://localhost:3004";
+
+    // Each request handles its own failure, so Promise.all never rejects
+    function getCount(endpoint) {
+      return fetch(`${BASE}/${endpoint}`)
+        .then(res => {
+          if (!res.ok) throw new Error("Bad response");
+          return res.json();
+        })
+        .then(data => data.length)
+        .catch(() => null);
+    }
+
+    function show(cardId, value) {
+      const card = document.getElementById(cardId);
+      card.classList.remove("skeleton");
+      card.querySelector(".num").textContent = value === null ? "—" : value;
+    }
+
+    Promise.all([getCount("users"), getCount("orders"), getCount("products")])
+      .then(([users, orders, products]) => {
+        show("usersCard", users);
+        show("ordersCard", orders);
+        show("productsCard", products);
+        if ([users, orders, products].includes(null)) {
+          document.getElementById("warning").style.display = "block";
+        }
+      });
+  </script>
+</body>
+</html>

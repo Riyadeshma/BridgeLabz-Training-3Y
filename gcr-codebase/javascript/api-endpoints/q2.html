@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Employee Dashboard</title>
+  <style>
+    body { font-family: Arial; max-width: 600px; margin: 30px auto; }
+    .row { display: flex; justify-content: space-between; align-items: center;
+           padding: 12px; border-bottom: 1px solid #ddd; }
+    .badge { padding: 3px 10px; border-radius: 12px; color: #fff; font-size: 13px; margin-left: 10px; }
+    .active { background: #28a745; } .inactive { background: #dc3545; }
+    #error { color: #b00020; background: #fdecea; padding: 8px; display: none; margin-bottom: 10px; }
+    .switch { position: relative; width: 46px; height: 24px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; inset: 0; background: #ccc; border-radius: 24px; cursor: pointer; transition: .2s; }
+    .slider:before { content: ""; position: absolute; height: 18px; width: 18px; left: 3px; top: 3px;
+                     background: #fff; border-radius: 50%; transition: .2s; }
+    input:checked + .slider { background: #28a745; }
+    input:checked + .slider:before { transform: translateX(22px); }
+  </style>
+</head>
+<body>
+  <h2>Employee Status Dashboard</h2>
+  <div id="error"></div>
+  <div id="list"></div>
+
+  <script>
+    const API = "http://localhost:3002/employees";
+    const list = document.getElementById("list");
+    const errorBox = document.getElementById("error");
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.style.display = "block";
+      setTimeout(() => errorBox.style.display = "none", 3000);
+    }
+
+    function setBadge(row, status) {
+      const badge = row.querySelector(".badge");
+      badge.textContent = status;
+      badge.className = "badge " + status;
+    }
+
+    function createRow(emp) {
+      const row = document.createElement("div");
+      row.className = "row";
+      row.innerHTML = `
+        <div>${emp.name}<span class="badge ${emp.status}">${emp.status}</span></div>
+        <label class="switch">
+          <input type="checkbox" ${emp.status === "active" ? "checked" : ""}>
+          <span class="slider"></span>
+        </label>`;
+
+      const checkbox = row.querySelector("input");
+      checkbox.addEventListener("change", () => {
+        const newStatus = checkbox.checked ? "active" : "inactive";
+        const oldStatus = checkbox.checked ? "inactive" : "active";
+
+        setBadge(row, newStatus);                // update UI immediately
+
+        const xhr = new XMLHttpRequest();
+        xhr.open("PATCH", `${API}/${emp.id}`);
+        xhr.setRequestHeader("Content-Type", "application/json");
+        xhr.onload = () => {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            emp.status = newStatus;
+          } else {
+            revert();
+          }
+        };
+        xhr.onerror = revert;
+        xhr.send(JSON.stringify({ status: newStatus }));
+
+        function revert() {
+          checkbox.checked = oldStatus === "active";
+          setBadge(row, oldStatus);
+          showError("Failed to update " + emp.name + ". Please try again.");
+        }
+      });
+      return row;
+    }
+
+    const xhr = new XMLHttpRequest();
+    xhr.open("GET", API);
+    xhr.onload = () => {
+      if (xhr.status === 200) {
+        JSON.parse(xhr.responseText).forEach(emp => list.appendChild(createRow(emp)));
+      } else showError("Could not load employees.");
+    };
+    xhr.onerror = () => showError("Could not load employees.");
+    xhr.send();
+  </script>
+</body>
+</html>

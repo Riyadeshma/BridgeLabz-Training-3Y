@@ -1,0 +1,10 @@
+{
+  "timetable": [
+    { "id": 1, "day": "Monday", "subject": "Cloud Computing", "faculty": "Dr. Shikha Singh", "time": "9:00 - 10:00" },
+    { "id": 2, "day": "Monday", "subject": "DevOps", "faculty": "Prof. A. Kumar", "time": "10:00 - 11:00" },
+    { "id": 3, "day": "Tuesday", "subject": "Operating Systems", "faculty": "Dr. R. Mishra", "time": "9:00 - 10:00" },
+    { "id": 4, "day": "Wednesday", "subject": "Database Systems", "faculty": "Prof. S. Gupta", "time": "11:00 - 12:00" },
+    { "id": 5, "day": "Thursday", "subject": "Computer Networks", "faculty": "Dr. P. Tiwari", "time": "2:00 - 3:00" },
+    { "id": 6, "day": "Friday", "subject": "Web Technologies", "faculty": "Prof. N. Jain", "time": "10:00 - 11:00" }
+  ]
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Timetable Viewer</title>
+  <style>
+    body { font-family: Arial; max-width: 650px; margin: 30px auto; }
+    select { padding: 8px; margin-bottom: 15px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+    th { background: #f0f0f0; }
+  </style>
+</head>
+<body>
+  <h2>College Timetable</h2>
+  <select id="day">
+    <option value="">-- Select Day --</option>
+    <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+    <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+  </select>
+  <div id="output"></div>
+
+  <script>
+    const API = "http://localhost:3005/timetable";
+    const output = document.getElementById("output");
+
+    document.getElementById("day").addEventListener("change", function () {
+      const day = this.value;
+      if (!day) { output.innerHTML = ""; return; }
+
+      fetch(`${API}?day=${day}`)
+        .then(res => res.json())
+        .then(classes => {
+          if (classes.length === 0) {
+            output.innerHTML = "<p>No classes today.</p>";
+            return;
+          }
+          let html = "<table><tr><th>Subject</th><th>Faculty</th><th>Time</th></tr>";
+          classes.forEach(c => {
+            html += `<tr><td>${c.subject}</td><td>${c.faculty}</td><td>${c.time}</td></tr>`;
+          });
+          output.innerHTML = html + "</table>";
+        })
+        .catch(() => output.innerHTML = "<p>Error loading timetable.</p>");
+    });
+  </script>
+</body>
+</html>
